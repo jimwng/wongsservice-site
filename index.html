@@ -82,7 +82,7 @@ expl:{all:'Salget vokste 8 %. Nettbutikken sto for 85 % av veksten. Marginen fal
 en:{months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],full:['January','February','March','April','May','June','July','August','September','October','November','December'],ch:{all:'All',store:'Store',web:'Online shop',biz:'Business'},year:'Full year',rev:'Revenue',growth:'Growth year on year',gross:'Gross profit',margin:'Gross margin',purch:'Purchases',avg:'Average purchase',
 expl:{all:'Sales grew 8%. The online shop drove 85% of growth. Margin fell from 37.5% to 36.3%, in the online shop from 35.5% to 32.4%. Check shipping and discounts first.',store:'Stable sales and stable margin. Purchases are unchanged; check why customers are not growing.',web:'Strong growth driven by more purchases, but margin is falling. Check shipping and discounts first.',biz:'More purchases, lower average purchase, stable margin. Check why businesses spend less per order.'}}};
 const fmt=n=>n.toLocaleString(lang==='no'?'nb-NO':'en-GB');
-function render(){
+function render(){document.getElementById('whole').style.display=mo===null?'none':'';
  document.getElementById('chs').innerHTML=Object.keys(D).map(k=>'<button class="ch'+(k===ch?' on':'')+'" data-ch="'+k+'">'+L[lang].ch[k]+'</button>').join('');
  document.querySelectorAll('#chs .ch').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;render()});
  const v=D[ch],sum=v.reduce((a,b)=>a+b,0);
@@ -98,7 +98,7 @@ function render(){
  const rows=[[L[lang].rev,money(rev)],[L[lang].growth,sign(mg)],[L[lang].gross,money(gross)],[L[lang].margin,mm.toFixed(1).replace('.',lang==='no'?',':'.')+' % ('+(META[ch].dm>0?'+':META[ch].dm<0?'−':'')+Math.abs(META[ch].dm).toFixed(1).replace('.',lang==='no'?',':'.')+' pp)'],[L[lang].purch,fmt(purch)+' (+'+META[ch].dp+' %)'],[L[lang].avg,money(avg)]];
  document.getElementById('kpis').innerHTML=rows.map(r=>'<div class="kpi">'+r[0]+'<b>'+r[1]+'</b></div>').join('');
  const max=Math.max(...v);
- document.getElementById('bars').innerHTML=v.map((x,i)=>'<button class="'+(mo===i?'sel':'')+'" data-m="'+i+'" aria-label="'+L[lang].full[i]+': '+fmt(x*1000)+' kr" style="height:'+(160*x/max)+'px">'+L[lang].months[i]+'</button>').join('');
+ document.getElementById('bars').innerHTML=v.map((x,i)=>'<button class="'+(mo===i?'sel':'')+'" data-m="'+i+'" aria-label="'+L[lang].full[i]+': '+(lang==='en'?'NOK '+fmt(x*1000):fmt(x*1000)+' kr')+'" style="height:'+(160*x/max)+'px">'+L[lang].months[i]+'</button>').join('');
  document.querySelectorAll('#bars button').forEach(b=>b.onclick=()=>{mo=+b.dataset.m;render()});
  document.getElementById('expl').textContent=L[lang].expl[ch];
  const hv=D.all,hmax=Math.max(...hv);
@@ -106,6 +106,6 @@ function render(){
 }
 document.getElementById('whole').onclick=()=>{mo=null;render()};
 document.getElementById('lang').onclick=e=>{lang=lang==='no'?'en':'no';document.documentElement.lang=lang;e.target.textContent=lang==='no'?'English':'Norsk';
- document.querySelectorAll('[data-no]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('sampleLink').href=lang==='en'?'en/sample-pilot-deliverable.html':'sample-pilot-deliverable.html';document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(a.href.includes('subject='))a.href='mailto:jimmy@wongsservice.no?subject='+(lang==='en'?'Free%20check':'Gratis%20sjekk')});render()};
+ document.title=lang==='en'?'Wongs service: fixed-price dashboard':'Wongs service: dashbord til fast pris';document.querySelectorAll('[data-no]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('sampleLink').href=lang==='en'?'en/sample-pilot-deliverable.html':'sample-pilot-deliverable.html';document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(a.href.includes('subject='))a.href='mailto:jimmy@wongsservice.no?subject='+(lang==='en'?'Free%20check':'Gratis%20sjekk')});render()};
 if(location.hash==='#en')document.getElementById('lang').click();else render();
 </script></body></html>
