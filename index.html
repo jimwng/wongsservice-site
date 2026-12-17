@@ -1,5 +1,5 @@
 <!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wongs service — Rapportering, prognoser og prising</title>
+<title>Wongs service: dashbord til fast pris</title><meta name="description" content="Send eksporten fra regnskap, nettbutikk eller kasse. Få et dashbord med forklaring for 7 900 kr.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#102a43;background:#fff;line-height:1.55}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
@@ -52,9 +52,9 @@ footer{padding:30px 0;color:#486581}.small{color:#486581}
 
 <section id="pris"><h2 data-no="Pris" data-en="Price">Pris</h2><div class="grid">
 <div class="card"><b data-no="Dashbord med forklaring" data-en="Dashboard with explanation">Dashbord med forklaring</b><p class="big" data-no="7 900 kr" data-en="NOK 7,900">7 900 kr</p><p data-no="Fastpris. Halvparten ved oppstart, halvparten ved levering. 5–8 nøkkeltall, forklaringsside, vanlig opprydding, avstemming og én spørsmålsrunde. Ikke inkludert: systemkoblinger, løpende drift, ombygging av eksisterende rapporter." data-en="Fixed price. Half upfront, half on delivery. 5–8 key figures, explanation page, normal cleanup, reconciliation and one round of questions. Not included: system integrations, ongoing operations, rebuilding existing reports.">Fastpris. Halvparten ved oppstart, halvparten ved levering. 5–8 nøkkeltall, forklaringsside, vanlig opprydding, avstemming og én spørsmålsrunde. Ikke inkludert: systemkoblinger, løpende drift, ombygging av eksisterende rapporter.</p><a class="btn" href="mailto:jimmy@wongsservice.no?subject=Gratis%20sjekk" data-no="Få en gratis sjekk" data-en="Get a free check">Få en gratis sjekk</a></div>
-<div class="card"><b data-no="Har du allerede et dashbord eller en rapport?" data-en="Already have a dashboard or report?">Har du allerede et dashbord eller en rapport?</b><p class="big" data-no="7 900 kr" data-en="NOK 7,900">7 900 kr</p><p data-no="Gjennomgang med 2–4 sider funn, effekt og hva som bør fikses først." data-en="Review with 2–4 pages of findings, quantified effects and what to fix first.">Gjennomgang med 2–4 sider funn, effekt og hva som bør fikses først.</p><p><a href="sample-pilot-deliverable.html" data-no="Se eksempel på pilotleveranse" data-en="See sample pilot deliverable">Se eksempel på pilotleveranse</a></p></div>
+<div class="card"><b data-no="Har du allerede et dashbord eller en rapport?" data-en="Already have a dashboard or report?">Har du allerede et dashbord eller en rapport?</b><p class="big" data-no="7 900 kr" data-en="NOK 7,900">7 900 kr</p><p data-no="Gjennomgang med 2–4 sider funn, effekt og hva som bør fikses først." data-en="Review with 2–4 pages of findings, quantified effects and what to fix first.">Gjennomgang med 2–4 sider funn, effekt og hva som bør fikses først.</p><p><a id="sampleLink" href="sample-pilot-deliverable.html" data-no="Se eksempel på pilotleveranse" data-en="See sample pilot deliverable">Se eksempel på pilotleveranse</a></p></div>
 <div class="card"><b data-no="Månedlig oppdatering" data-en="Monthly update">Månedlig oppdatering</b><p class="big" data-no="2 500 kr/måned" data-en="NOK 2,500/month">2 500 kr<span class="small" data-no="/måned" data-en="/month">/måned</span></p><p data-no="Nye tall i samme format, med kort forklaring av endringene. Kan avsluttes med en e-post." data-en="New figures in the same format, with a short explanation of changes. Cancel by email.">Nye tall i samme format, med kort forklaring av endringene. Kan avsluttes med en e-post.</p>
-<b data-no="Prognose eller prismodell i Excel" data-en="Forecast or pricing model in Excel">Prognose eller prismodell i Excel</b><p class="big" data-no="24 900–44 900 kr" data-en="NOK 24,900–44,900">24 900–44 900 kr</p><p data-no="2–4 uker. Pris avhenger av antall produkter, scenarier og datakilder; fast tilbud før start." data-en="2–4 weeks. Price depends on products, scenarios and data sources; fixed quote before start.">2–4 uker. Pris avhenger av antall produkter, scenarier og datakilder; fast tilbud før start.</p></div>
+</div><div class="card"><b data-no="Prognose eller prismodell i Excel" data-en="Forecast or pricing model in Excel">Prognose eller prismodell i Excel</b><p class="big" data-no="24 900–44 900 kr" data-en="NOK 24,900–44,900">24 900–44 900 kr</p><p data-no="2–4 uker. Pris avhenger av antall produkter, scenarier og datakilder; fast tilbud før start." data-en="2–4 weeks. Price depends on products, scenarios and data sources; fixed quote before start.">2–4 uker. Pris avhenger av antall produkter, scenarier og datakilder; fast tilbud før start.</p></div>
 </div><p class="small" data-no="Det legges ikke til merverdiavgift nå. Wongs service er ikke registrert i Merverdiavgiftsregisteret." data-en="No VAT is added at present. Wongs service is not VAT-registered.">Det legges ikke til merverdiavgift nå. Wongs service er ikke registrert i Merverdiavgiftsregisteret.</p></section>
 
 <section id="om"><h2 data-no="Hvem gjør jobben?" data-en="Who does the work?">Hvem gjør jobben?</h2>
@@ -85,10 +85,17 @@ const fmt=n=>n.toLocaleString(lang==='no'?'nb-NO':'en-GB');
 function render(){
  document.getElementById('chs').innerHTML=Object.keys(D).map(k=>'<button class="ch'+(k===ch?' on':'')+'" data-ch="'+k+'">'+L[lang].ch[k]+'</button>').join('');
  document.querySelectorAll('#chs .ch').forEach(b=>b.onclick=()=>{ch=b.dataset.ch;render()});
- const v=D[ch],sum=v.reduce((a,b)=>a+b,0),rev=(mo===null?sum:v[mo])*1000,m=META[ch];
- const purch=mo===null?m.purch:Math.round(m.purch*v[mo]/sum),mm=mo===null?m.margin:m.margin+(mo-5.5)*0.18*(ch==='web'?-1:ch==='all'?-0.6:0),mg=mo===null?m.growth:m.growth+(mo-5.5)*0.3,gross=Math.round(rev*mm/100/1000)*1000,avg=Math.round(rev/purch);
+ const v=D[ch],sum=v.reduce((a,b)=>a+b,0);
+ function chan(k,i){const m=META[k],rev=D[k][i]*1000,margin=m.margin+(i-5.5)*0.18*(k==='web'?-1:k==='all'?-0.6:0),growth=m.growth+(i-5.5)*0.3,purch=Math.round(m.purch*D[k][i]/D[k].reduce((a,b)=>a+b,0));return{rev,gross:rev*margin/100,margin,growth,purch}}
+ let rev,gross,purch,mm,mg;
+ if(mo===null){const m=META[ch];rev=sum*1000;mm=m.margin;mg=m.growth;purch=m.purch;gross=rev*mm/100}
+ else if(ch==='all'){const cs=['store','web','biz'].map(k=>chan(k,mo));rev=cs.reduce((a,c)=>a+c.rev,0);gross=cs.reduce((a,c)=>a+c.gross,0);purch=cs.reduce((a,c)=>a+c.purch,0);mm=gross/rev*100;const prior=cs.reduce((a,c)=>a+c.rev/(1+c.growth/100),0);mg=(rev/prior-1)*100}
+ else{const c=chan(ch,mo);rev=c.rev;gross=c.gross;purch=c.purch;mm=c.margin;mg=c.growth}
+ gross=Math.round(gross/1000)*1000;const avg=Math.round(rev/purch);
+ const money=n=>lang==='en'?'NOK '+fmt(n):fmt(n)+' kr';
+ const sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1).replace('.',lang==='no'?',':'.')+' %';
  document.getElementById('sel').textContent=(mo===null?L[lang].year:L[lang].full[mo])+', '+L[lang].ch[ch].toLowerCase();
- const rows=[[L[lang].rev,fmt(rev)+' kr'],[L[lang].growth,'+'+mg.toFixed(1).replace('.',lang==='no'?',':'.')+' %'],[L[lang].gross,fmt(gross)+' kr'],[L[lang].margin,mm.toFixed(1).replace('.',lang==='no'?',':'.')+' % ('+(m.dm>0?'+':'')+m.dm.toFixed(1).replace('.',lang==='no'?',':'.')+' pp)'],[L[lang].purch,fmt(purch)+' (+'+m.dp+' %)'],[L[lang].avg,fmt(avg)+' kr']];
+ const rows=[[L[lang].rev,money(rev)],[L[lang].growth,sign(mg)],[L[lang].gross,money(gross)],[L[lang].margin,mm.toFixed(1).replace('.',lang==='no'?',':'.')+' % ('+(META[ch].dm>0?'+':META[ch].dm<0?'−':'')+Math.abs(META[ch].dm).toFixed(1).replace('.',lang==='no'?',':'.')+' pp)'],[L[lang].purch,fmt(purch)+' (+'+META[ch].dp+' %)'],[L[lang].avg,money(avg)]];
  document.getElementById('kpis').innerHTML=rows.map(r=>'<div class="kpi">'+r[0]+'<b>'+r[1]+'</b></div>').join('');
  const max=Math.max(...v);
  document.getElementById('bars').innerHTML=v.map((x,i)=>'<button class="'+(mo===i?'sel':'')+'" data-m="'+i+'" aria-label="'+L[lang].full[i]+': '+fmt(x*1000)+' kr" style="height:'+(160*x/max)+'px">'+L[lang].months[i]+'</button>').join('');
@@ -99,6 +106,6 @@ function render(){
 }
 document.getElementById('whole').onclick=()=>{mo=null;render()};
 document.getElementById('lang').onclick=e=>{lang=lang==='no'?'en':'no';document.documentElement.lang=lang;e.target.textContent=lang==='no'?'English':'Norsk';
- document.querySelectorAll('[data-no]').forEach(el=>el.textContent=el.dataset[lang]);render()};
+ document.querySelectorAll('[data-no]').forEach(el=>el.textContent=el.dataset[lang]);document.getElementById('sampleLink').href=lang==='en'?'en/sample-pilot-deliverable.html':'sample-pilot-deliverable.html';document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(a.href.includes('subject='))a.href='mailto:jimmy@wongsservice.no?subject='+(lang==='en'?'Free%20check':'Gratis%20sjekk')});render()};
 if(location.hash==='#en')document.getElementById('lang').click();else render();
 </script></body></html>
