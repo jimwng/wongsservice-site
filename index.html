@@ -15,12 +15,12 @@ section{padding:76px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);ga
 .ch.on{background:#0b3b36;color:#fff}.big{font-size:clamp(1.55rem,4.6vw,2rem);font-weight:800;white-space:nowrap}details{border:1px solid #d9e6e2;border-radius:14px;padding:16px;margin:10px 0}
 footer{padding:30px 0;color:#486581}.small{color:#486581}
 @media(max-width:820px){.hero,.grid{grid-template-columns:1fr}.hero{padding:44px 0;gap:32px}section{padding:52px 0}.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:2.1rem}nav a{display:none}}
-#pris .card:first-child{background:#eef7f4;border:2px solid #0f766e}#pris .card:first-child .big{font-size:clamp(2rem,5vw,2.6rem)}#expl{background:#fff4cc;border-left:4px solid #eab308;padding:16px 18px;border-radius:12px;font-size:1.05rem}.hero .card{border:0;box-shadow:0 10px 34px rgba(16,42,67,.10)}
+#pris .card:first-child{background:#eef7f4;border:2px solid #0f766e;box-shadow:0 14px 36px rgba(15,118,110,.16)}#bars{align-items:end;height:200px;padding-top:24px;overflow:visible}#bars button{position:relative;overflow:visible}#bars button b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;line-height:1;color:#486581;font-weight:700}section{padding:84px 0}h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.02em;margin:0 0 18px}.card{padding:28px}#pris .card:first-child .big{font-size:clamp(2rem,5vw,2.6rem)}#expl{background:#fff4cc;border-left:4px solid #eab308;padding:16px 18px;border-radius:12px;font-size:1.05rem}.hero .card{border:0;box-shadow:0 10px 34px rgba(16,42,67,.10)}
 </style></head><body><div class="wrap">
 <header><div class="logo">Wongs service</div><nav><a href="#pris" data-no="Pris" data-en="Price">Pris</a><a href="#om" data-no="Om meg" data-en="About">Om meg</a><a href="#faq" data-no="Spørsmål" data-en="Questions">Spørsmål</a><button id="lang">English</button></nav></header>
 
-<div class="hero"><div>
-<p class="small" data-no="Oslo · fast pris · ingen møter nødvendig" data-en="Oslo · fixed price · no meetings needed">Oslo · fast pris · ingen møter nødvendig</p>
+<div class="hero"><div style="min-width:0">
+<p class="small" style="overflow-wrap:anywhere" data-no="Oslo · fast pris · ingen møter nødvendig" data-en="Oslo · fixed price · no meetings needed">Oslo · fast pris · ingen møter nødvendig</p>
 <h1 data-no="Slutt å bruke timer i Excel hver måned" data-en="Stop spending hours in Excel every month">Slutt å bruke timer i Excel hver måned</h1>
 <p data-no="Send meg eksporten fra regnskap, nettbutikk eller kassasystem. Du får et ferdig dashbord og en side som forklarer hva tallene betyr – uten møter og uten at du må lære et nytt system." data-en="Send me the export from your accounting, webshop or POS system. You get a finished dashboard and one page explaining what the numbers mean – without meetings and without learning a new system.">Send meg eksporten fra regnskap, nettbutikk eller kassasystem. Du får et ferdig dashbord og en side som forklarer hva tallene betyr – uten møter og uten at du må lære et nytt system.</p>
 <p class="price" data-no="Fastpris 7 900 kr. Levert på 5–7 arbeidsdager." data-en="Fixed price NOK 7,900. Delivered in 5–7 business days.">Fastpris 7 900 kr. Levert på 5–7 arbeidsdager.</p>
@@ -36,7 +36,7 @@ footer{padding:30px 0;color:#486581}.small{color:#486581}
 <section id="eksempel"><h2 data-no="Slik kan leveransen se ut" data-en="What the delivery can look like">Slik kan leveransen se ut</h2>
 <p class="small" data-no="Velg en salgskanal, eller trykk på en måned. Bedriften og alle tall er fiktive." data-en="Choose a sales channel, or click a month. The company and all figures are fictional.">Velg en salgskanal, eller trykk på en måned. Bedriften og alle tall er fiktive.</p>
 <div class="card"><div id="chs"></div><button class="ch" id="whole" data-no="Vis hele året" data-en="Show full year">Vis hele året</button>
-<p><b id="sel"></b></p><div class="kpis" id="kpis"></div><div class="bars" id="bars"></div>
+<p><b id="sel"></b></p><div class="kpis" id="kpis"></div><p class="small" style="margin:18px 0 0" data-no="Omsetning per måned, tusen kr" data-en="Revenue per month, thousand NOK">Omsetning per måned, tusen kr</p><div class="bars" id="bars" style="margin-top:6px"></div>
 <p id="expl"></p></div></section>
 
 <section><h2 data-no="Dette får du" data-en="What you get">Dette får du</h2><div class="grid">
@@ -99,7 +99,7 @@ function render(){document.getElementById('whole').style.display=mo===null?'none
  const rows=[[L[lang].rev,money(rev)],[L[lang].growth,sign(mg)],[L[lang].gross,money(gross)],[L[lang].margin,mm.toFixed(1).replace('.',lang==='no'?',':'.')+' % ('+(META[ch].dm>0?'+':META[ch].dm<0?'−':'')+Math.abs(META[ch].dm).toFixed(1).replace('.',lang==='no'?',':'.')+' pp)'],[L[lang].purch,fmt(purch)+' (+'+META[ch].dp+' %)'],[L[lang].avg,money(avg)]];
  document.getElementById('kpis').innerHTML=rows.map(r=>'<div class="kpi">'+r[0]+'<b>'+r[1]+'</b></div>').join('');
  const max=Math.max(...v);
- document.getElementById('bars').innerHTML=v.map((x,i)=>'<button class="'+(mo===i?'sel':'')+'" data-m="'+i+'" aria-label="'+L[lang].full[i]+': '+(lang==='en'?'NOK '+fmt(x*1000):fmt(x*1000)+' kr')+'" style="height:'+(160*x/max)+'px">'+L[lang].months[i]+'</button>').join('');
+ document.getElementById('bars').innerHTML=v.map((x,i)=>'<button class="'+(mo===i?'sel':'')+'" data-m="'+i+'" aria-label="'+L[lang].full[i]+': '+(lang==='en'?'NOK '+fmt(x*1000):fmt(x*1000)+' kr')+'" style="height:'+(160*x/max)+'px"><b>'+x+'</b><span>'+L[lang].months[i]+'</span></button>').join('');
  document.querySelectorAll('#bars button').forEach(b=>b.onclick=()=>{mo=+b.dataset.m;render()});
  document.getElementById('expl').textContent=L[lang].expl[ch];
  const hv=D.all,hmax=Math.max(...hv);
